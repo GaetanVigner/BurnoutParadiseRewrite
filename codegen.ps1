@@ -1,7 +1,7 @@
 # Generates the recompiled C++ of the two code modules with the ReXGlue codegen: generated\default (DEFAULT.XEX, the
 # launcher) and generated\burnoutupdate (BURNOUTUPDATE.XEX, the game, a title DLL).
 # game\ is your own copy of the disc (a folder or a junction to it); nothing of the game is in this repository.
-param([string]$Sdk = 'F:\Crackdown\crackdown-xbox360-recompiled\tools\rexglue\win-amd64')
+param([string]$Sdk = 'F:\Any360\rexglue-sdk\win-amd64')
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 if (-not (Test-Path (Join-Path $root 'game\default.xex'))) {

@@ -4,3 +4,4 @@
 /out/
 codegen.log
 build*.log
+/any360_pipelines.bin*
