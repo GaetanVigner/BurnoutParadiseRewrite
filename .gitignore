@@ -1,0 +1,6 @@
+# Your copy of the game and everything made from it
+/game
+/generated/
+/out/
+codegen.log
+build*.log
