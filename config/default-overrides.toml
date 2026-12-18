@@ -1,0 +1,6 @@
+# Manual analysis fixes for DEFAULT.XEX (UltimateLauncher_X360_External.exe, the loader).
+
+[functions]
+# Branch targets the analyzer does not reach (tail branches into code with no .pdata entry).
+0x825D8510 = {}
+0x825E0358 = {}

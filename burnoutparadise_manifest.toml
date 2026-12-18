@@ -1,0 +1,25 @@
+# Burnout Paradise - The Ultimate Box (Japan/Europe disc, title 45410806), recompiled with ReXGlue v0.10.0 (codegen.ps1).
+# Two code modules: DEFAULT.XEX (UltimateLauncher_X360_External.exe, the loader) and BURNOUTUPDATE.XEX
+# (Burnout_X360_External.dll, the game, a title DLL at 0x88000000).
+
+[project]
+name = "burnoutparadise"
+sdk_version = "0.10.0"
+game_root = "game"
+
+[entrypoint]
+file_path = "game/DEFAULT.XEX"
+out_directory_path = "generated/default"
+includes = ["config/default-overrides.toml", "config/default-discovered-functions.toml"]
+# The XDK C runtime's setjmp and longjmp: calls to them become the host's (Lua's luaD_rawrunprotected sets one,
+# luaD_throw longjmps out of every script error; without this the longjmp returns).
+setjmp_address = 0x82797920
+longjmp_address = 0x82797600
+
+[[modules]]
+guest_path = "BURNOUTUPDATE.XEX"
+file_path = "game/BURNOUTUPDATE.XEX"
+out_directory_path = "generated/burnoutupdate"
+includes = ["config/burnoutupdate-overrides.toml", "config/burnoutupdate-discovered-functions.toml"]
+setjmp_address = 0x88866AD0
+longjmp_address = 0x888667B0
