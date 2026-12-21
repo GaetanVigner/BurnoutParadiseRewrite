@@ -1,3 +1,6 @@
 # Manual analysis fixes for BURNOUTUPDATE.XEX (Burnout_X360_External.dll, the game).
 
 [functions]
+# Leaf reached only through vtable 0x881149E8 (slot 4 of 0x881149D8); its bc to 0x881C05BC goes past the end the
+# finder guessed (0x881C05A0), so the finder ranks it LOW. Called in gameplay: [FATAL] unregistered 0x881C0580.
+0x881C0580 = { end = 0x881C05C4 }
