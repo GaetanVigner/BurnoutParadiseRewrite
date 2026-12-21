@@ -8,7 +8,41 @@ project(burnoutparadise LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(generated/rexglue.cmake)
+# Codegen needs the disc (game/DEFAULT.XEX). A tree without it (generated/ copied from a checkout that has it, e.g. a
+# Linux build) builds that code as it is: generated/rexglue.cmake (rewritten by every codegen run) is included with
+# its codegen step turned into a stamp and without its depfile (written with the other checkout's paths).
+# BURNOUTPARADISE_CODEGEN=ON or OFF forces either; AUTO picks ON when game/DEFAULT.XEX exists or nothing was generated.
+set(BURNOUTPARADISE_CODEGEN "AUTO" CACHE STRING "Run codegen in the build: ON, OFF or AUTO (when game/DEFAULT.XEX exists)")
+set_property(CACHE BURNOUTPARADISE_CODEGEN PROPERTY STRINGS AUTO ON OFF)
+set(_burnout_codegen ${BURNOUTPARADISE_CODEGEN})
+if(_burnout_codegen STREQUAL "AUTO")
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/game/DEFAULT.XEX"
+     OR NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/default/sources.cmake")
+    set(_burnout_codegen ON)
+  else()
+    set(_burnout_codegen OFF)
+  endif()
+endif()
+if(_burnout_codegen)
+  include(generated/rexglue.cmake)
+else()
+  file(READ "${CMAKE_CURRENT_SOURCE_DIR}/generated/rexglue.cmake" _burnout_rexglue)
+  set(_burnout_codegen_command
+    "COMMAND $<TARGET_FILE:rex::rexglue> codegen \${CMAKE_CURRENT_SOURCE_DIR}/burnoutparadise_manifest.toml")
+  set(_burnout_codegen_depfile "DEPFILE \"\${CMAKE_CURRENT_SOURCE_DIR}/generated/default/codegen.d\"")
+  string(FIND "${_burnout_rexglue}" "${_burnout_codegen_command}" _burnout_at_command)
+  string(FIND "${_burnout_rexglue}" "${_burnout_codegen_depfile}" _burnout_at_depfile)
+  if(_burnout_at_command EQUAL -1 OR _burnout_at_depfile EQUAL -1)
+    message(FATAL_ERROR "generated/rexglue.cmake: its codegen step is not the expected one; regenerate on the disc's checkout")
+  endif()
+  string(REPLACE "${_burnout_codegen_command}"
+    "COMMAND \${CMAKE_COMMAND} -E touch \"\${CMAKE_CURRENT_SOURCE_DIR}/generated/default/codegen.build.stamp\""
+    _burnout_rexglue "${_burnout_rexglue}")
+  string(REPLACE "${_burnout_codegen_depfile}" "" _burnout_rexglue "${_burnout_rexglue}")
+  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/rexglue_without_codegen.cmake" "${_burnout_rexglue}")
+  message(STATUS "Codegen skipped (BURNOUTPARADISE_CODEGEN=${BURNOUTPARADISE_CODEGEN}): the generated code is built as it is")
+  include("${CMAKE_CURRENT_BINARY_DIR}/rexglue_without_codegen.cmake")
+endif()
 
 # Sources
 set(BURNOUTPARADISE_SOURCES
