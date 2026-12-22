@@ -72,6 +72,8 @@ any360_bind_module_targets(burnoutparadise)
 # The C runtime functions Any360 has natives for, bound at build time. Neither module has fibers (tools/xapi_fibers.py
 # finds none), so no any360_bind_xapi_fibers.
 any360_bind_xdk_crt(burnoutparadise "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# The update module's D3D GPU wait step, bound to Any360's native.
+any360_bind_d3d_gpu_wait(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
 
 # -DBURNOUTPARADISE_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
