@@ -8,7 +8,7 @@
 **Burnout Paradise on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's two code modules with ReXGlue v0.10.0, built directly on Any360 from its first day: a launcher executable that loads the game itself as a title DLL, and the first open-world racing game among the toolkit's titles.
 
 <!-- title_readme:header end -->
-**Status: Alpha.** Boots to the menus and drives in Paradise City on Windows (10-minute run, 30 FPS, no crash); builds and starts on Linux. Known issues: the Photo Booth camera picture, and the game speeds up with an uncapped frame rate.
+**Status: Alpha.** Boots to the menus and drives in Paradise City on Windows (10-minute run, 30 FPS, no crash); builds and starts on Linux. Known issues: the Photo Booth camera picture. Frame rate fixed at 60, as on the console.
 
 <!-- title_readme:badges begin 1e9f95a2 -->
 [![Latest release](https://img.shields.io/github/v/release/GaetanVigner/BurnoutParadiseRewrite?label=release)](https://github.com/GaetanVigner/BurnoutParadiseRewrite/releases/latest) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
