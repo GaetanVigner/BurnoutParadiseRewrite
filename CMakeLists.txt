@@ -50,6 +50,7 @@ set(BURNOUTPARADISE_SOURCES
     src/any360_graphics.cpp
     src/any360_system.cpp
     src/input_lock.cpp
+    src/xdk_natives.cpp
 )
 
 if(WIN32)
@@ -74,6 +75,13 @@ any360_bind_module_targets(burnoutparadise)
 any360_bind_xdk_crt(burnoutparadise "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # The update module's D3D GPU wait step, bound to Any360's native.
 any360_bind_d3d_gpu_wait(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
+# The update module's C runtime functions and D3D textures on Any360's natives (natives in guest DLL modules).
+any360_bind_xdk_crt(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
+any360_bind_d3d_textures(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
+# The update module's other XDK library functions and its D3D device layout (src/d3d_layout.h, tools/d3d_layout_header.py).
+target_sources(burnoutparadise_BURNOUTUPDATE PRIVATE src/burnoutupdate_xdk_natives.cpp)
+set_source_files_properties(src/burnoutupdate_xdk_natives.cpp TARGET_DIRECTORY burnoutparadise_BURNOUTUPDATE
+                            PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 # -DBURNOUTPARADISE_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
