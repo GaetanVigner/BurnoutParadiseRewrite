@@ -60,10 +60,9 @@ ANY360_XDK_BIND(88687C30, FIELD(kHiZControlByte1))
 ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
-ANY360_D3D_BIND(8868F568, BlockOnFenceOrOriginal)
-ANY360_D3D_BIND(88686058, WindowScissorPacketsOrOriginal)
-// Not bound: D3D_LinkShaders 886981D8 (this build takes r4-r7; Any360's native reads r3-r6) and D3D_FlushStateGroup
-// 886971A8 (pending fn-handler's comparison with the title's code).
+// Not bound: D3D_LinkShaders 886981D8 (this build takes r4-r7; Any360's native reads r3-r6), D3D_WindowScissorPackets
+// 88686058 (this build tests bit 0x20 of the tiling options byte, the native 0x40), D3D_FlushStateGroup 886971A8 and
+// D3D_BlockOnFence 8868F568 (pending fn-handler's comparison with the title's code).
 
 #if defined(BURNOUT_UNPROVEN)
 [[maybe_unused]] static const bool kModuleLock =
