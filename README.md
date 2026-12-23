@@ -57,7 +57,7 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `DEFAULT.XEX` (the launcher) and `BURNOUTUPDATE.XEX` (the game, a title DLL) fully translated (the branch targets the analyzer misses are declared in [config/](config/)) |
 | System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU) |
-| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | the C runtime natives Any360 has are bound in the launcher at build time (`any360_bind_xdk_crt`); the game module's are not yet |
+| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | bound in both modules at build time: the C runtime, D3D runtime functions, D3D textures and GetLastError/SetLastError in the game module (46 functions, compared with the game's own code in game: 148 million calls, 0 different). The launcher's copies, and the game module's XAudio XMA submit, are bound but never run: `DEFAULT.XEX` loads `BURNOUTUPDATE.XEX` and runs the game from it, and nothing calls that XMA submit (the game's audio drives its XMA contexts itself), so that comparison cannot reach them |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
