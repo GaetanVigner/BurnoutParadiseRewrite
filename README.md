@@ -10,8 +10,8 @@
 <!-- title_readme:header end -->
 **Status: Alpha.** Boots to the menus and drives in Paradise City on Windows (10-minute run, 30 FPS, no crash); builds and starts on Linux. Known issues: the Photo Booth camera picture. Frame rate fixed at 60, as on the console.
 
-<!-- title_readme:badges begin 1e9f95a2 -->
-[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/BurnoutParadiseRewrite?label=release)](https://github.com/GaetanVigner/BurnoutParadiseRewrite/releases/latest) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+<!-- title_readme:badges begin a3ae48d4 -->
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/BurnoutParadiseRewrite?label=release)](https://github.com/GaetanVigner/BurnoutParadiseRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.1025-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/4351-burnout-paradise/)
 
 <!-- title_readme:badges end -->
 <!-- title_readme:screenshots begin da39a3ee -->
