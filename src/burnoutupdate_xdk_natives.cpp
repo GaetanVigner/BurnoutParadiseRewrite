@@ -38,6 +38,7 @@ ANY360_XDK_BIND(8885DA80, CrtStrncat)
 ANY360_XDK_BIND(8885CF38, CrtStrncpy)
 ANY360_XDK_BIND(88864CB0, CrtStrrchr)
 ANY360_XDK_BIND(88861208, CrtWcslen)
+ANY360_XDK_BIND(8885F988, CrtToupper)
 ANY360_XDK_BIND(8867B3B0, XapiGetLastError)
 ANY360_XDK_BIND(8867B360, XapiSetLastError)
 
@@ -58,11 +59,14 @@ ANY360_XDK_BIND(88689DD0, KIND(FormatBlock))
 ANY360_XDK_BIND(8868FDE0, KIND(Reserve))
 ANY360_XDK_BIND(88687C30, FIELD(kHiZControlByte1))
 ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
+// AddRef and Release: compared with this title's code by Any360's own test (--any360_xdk_verify does not cover D3D_BIND).
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
-// Not bound: D3D_LinkShaders 886981D8 (this build takes r4-r7; Any360's native reads r3-r6), D3D_WindowScissorPackets
-// 88686058 (this build tests bit 0x20 of the tiling options byte, the native 0x40), D3D_FlushStateGroup 886971A8 and
-// D3D_BlockOnFence 8868F568 (pending fn-handler's comparison with the title's code).
+// Not bound:
+// - D3D_LinkShaders 886981D8: this build takes r4-r7, Any360's native reads r3-r6.
+// - D3D_WindowScissorPackets 88686058: this build tests bit 0x20 of the tiling options byte, the native 0x40.
+// - D3D_BlockOnFence 8868F568: it declines every call (its fields are not in this title's layout).
+// - D3D_FlushStateGroup 886971A8: ANY360_D3D_BIND handlers are not compared by --any360_xdk_verify, so unproven here.
 
 #if defined(BURNOUT_UNPROVEN)
 [[maybe_unused]] static const bool kModuleLock =
