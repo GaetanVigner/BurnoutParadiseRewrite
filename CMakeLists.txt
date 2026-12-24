@@ -79,7 +79,9 @@ any360_bind_d3d_gpu_wait(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_D
 # The update module's C runtime functions and D3D textures on Any360's natives (natives in guest DLL modules).
 any360_bind_xdk_crt(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
 any360_bind_d3d_textures(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
-# The update module's other XDK library functions and its D3D device layout (src/d3d_layout.h, tools/d3d_layout_header.py).
+# The update module's D3D device layout (d3d_layout.h), written by the build from Any360's titles/burnoutparadise.
+any360_d3d_layout(burnoutparadise_BURNOUTUPDATE burnoutparadise "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate")
+# The update module's other XDK library functions.
 target_sources(burnoutparadise_BURNOUTUPDATE PRIVATE src/burnoutupdate_xdk_natives.cpp)
 set_source_files_properties(src/burnoutupdate_xdk_natives.cpp TARGET_DIRECTORY burnoutparadise_BURNOUTUPDATE
                             PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
