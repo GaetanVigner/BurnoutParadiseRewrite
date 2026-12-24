@@ -27,7 +27,6 @@ GUEST(8868FBC8) GUEST(8868DE48) GUEST(88690360) GUEST(88690510) GUEST(88690390) 
   return true;
 }();
 
-ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(886B0530, kNone)
 
 ANY360_XDK_BIND(888679D0, CrtAddExp)
 ANY360_XDK_BIND(888679B8, CrtGetExp)
@@ -46,7 +45,13 @@ ANY360_XDK_BIND(8867B360, XapiSetLastError)
 
 ANY360_XDK_BIND_WITH(88697540, D3dDirtyWords, burnoutparadise_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(88686930, KIND(GetBlendFactor))
-ANY360_XDK_BIND(8868D830, KIND(SetIndices))
+// SetIndices also starts the D3D self-test (--any360_d3d_selftest=true): the functions that start it in Any360
+// (SetShaderConstants, EndVertices) are not bound in this title. One test of a number when it is off.
+extern "C" void __imp__sub_8868D830(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_8868D830(PPCContext& __restrict ctx, uint8_t* base) {
+  ::any360::host::rexglue::d3d::SawDevice(ctx, base, ctx.r3.u32);
+  ::any360::host::rexglue::xdk::KIND(SetIndices)(ctx, base, &__imp__sub_8868D830);
+}
 ANY360_XDK_BIND(886863D0, KIND(BlendEnable))
 ANY360_XDK_BIND(88686890, KIND(BlendFactor))
 ANY360_XDK_BIND(886879C0, FIELD(kPrimitiveResetIndex))
@@ -65,10 +70,40 @@ ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
 
-// The D3D self-test's cases (--any360_d3d_selftest): AddRef and Release against the module's own code on generated inputs.
+// The D3D self-test's cases (--any360_d3d_selftest): each against the module's own code on generated inputs. AddRef and
+// Release, which the verify does not compare, and every bind whose verify count it shares with another bind (blend,
+// render state, viewport, state field), so that each address is proven on its own.
+namespace burnout_selftest {
+namespace xs = ::any360::host::rexglue::xdk::d3d_state;
+namespace cs = ::any360::host::rexglue::d3d::state;
+namespace xf = ::any360::xdk::d3d_fields;
+}  // namespace burnout_selftest
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_8868E378, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_8868E3F0, state::ResourceRefCountCase<true>);
+ANY360_D3D_CASE(blend_enable, "D3DDevice_SetRenderState_BlendEnable", __imp__sub_886863D0,
+                State<burnout_selftest::xs::BlendEnable, burnout_selftest::cs::Blend>);
+ANY360_D3D_CASE(separate_alpha_blend, "D3DDevice_SetRenderState_SeparateAlphaBlendEnable", __imp__sub_88686760,
+                State<burnout_selftest::xs::SeparateAlphaBlend, burnout_selftest::cs::Blend>);
+ANY360_D3D_CASE(get_blend_factor, "D3DDevice_GetRenderState_BlendFactor", __imp__sub_88686930,
+                State<burnout_selftest::xs::GetBlendFactor, burnout_selftest::cs::RenderStateFields>);
+ANY360_D3D_CASE(blend_factor, "D3DDevice_SetRenderState_BlendFactor", __imp__sub_88686890,
+                State<burnout_selftest::xs::BlendFactor, burnout_selftest::cs::RenderStateFields>);
+ANY360_D3D_CASE(set_indices, "D3DDevice_SetIndices", __imp__sub_8868D830,
+                State<burnout_selftest::xs::SetIndices, burnout_selftest::cs::RenderStateFields>);
+ANY360_D3D_CASE(viewport_enable, "D3DDevice_SetRenderState_ViewportEnable", __imp__sub_886875A0,
+                State<burnout_selftest::xs::ViewportEnable, burnout_selftest::cs::ViewportEnable>);
+ANY360_D3D_CASE(viewport, "D3DDevice_SetViewport", __imp__sub_88688F48,
+                State<burnout_selftest::xs::Viewport, burnout_selftest::cs::Viewports<2>>);
+ANY360_D3D_CASE(viewport_floats, "D3D_SetViewportFloats", __imp__sub_88688CD0,
+                State<burnout_selftest::xs::ViewportFloats, burnout_selftest::cs::Viewports<1>>);
+ANY360_D3D_CASE(apply_scissor, "D3D_ApplyScissor", __imp__sub_88688670,
+                State<burnout_selftest::xs::ApplyScissor, burnout_selftest::cs::Viewports<0>>);
+ANY360_D3D_CASE(primitive_reset_index, "D3DDevice_SetRenderState_PrimitiveResetIndex", __imp__sub_886879C0,
+                State<burnout_selftest::xs::Field<burnout_selftest::xf::kPrimitiveResetIndex>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kPrimitiveResetIndex>>);
+ANY360_D3D_CASE(hiz_control_byte1, "D3DDevice_SetRenderState_HiZControlByte1", __imp__sub_88687C30,
+                State<burnout_selftest::xs::Field<burnout_selftest::xf::kHiZControlByte1>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kHiZControlByte1>>);
 // Not bound:
+// - XAudio XMA submit 886B0530: its callers have no references but .pdata (dead code), so 0 calls (unproven).
 // - D3D_LinkShaders 886981D8: this build takes r4-r7, Any360's native reads r3-r6.
 // - D3D_WindowScissorPackets 88686058: this build tests bit 0x20 of the tiling options byte, the native 0x40.
 // - D3D_BlockOnFence 8868F568: it declines every call (its fields are not in this title's layout).
