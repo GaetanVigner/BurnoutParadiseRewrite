@@ -29,7 +29,8 @@ GUEST(8868FBC8) GUEST(8868DE48) GUEST(88690360) GUEST(88690510) GUEST(88690390) 
 }();
 
 // _add_exp, _sptype, mbtowc, strrchr, wcslen and the XMA submit got 0 calls in the verify (Any360 0.1.1224): bound, with
-// their proof on the title's own code still open (the first two have self-test cases below).
+// _add_exp and _sptype proven by their self-test cases below, the XMA submit by Any360's test on this title's code, the
+// others still open (Any360 docs/NATIVES_TRACKING.md).
 ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(886B0530, kNone)
 ANY360_XDK_BIND(888679D0, CrtAddExp)
 ANY360_XDK_BIND(888679B8, CrtGetExp)
@@ -69,7 +70,9 @@ ANY360_XDK_BIND(88689DD0, KIND(FormatBlock))
 ANY360_XDK_BIND(8868FDE0, KIND(Reserve))
 ANY360_XDK_BIND(88687C30, FIELD(kHiZControlByte1))
 ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
-// AddRef and Release: unproven until their self-test cases below pass (--any360_xdk_verify does not cover D3D_BIND).
+ANY360_XDK_BIND(88686F28, KIND(DepthBias))
+ANY360_XDK_BIND(88689EF0, KIND(TextureLevelBytes))
+// AddRef and Release: proven by their self-test cases below (--any360_xdk_verify does not cover D3D_BIND).
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
 
@@ -101,6 +104,10 @@ ANY360_D3D_CASE(viewport_floats, "D3D_SetViewportFloats", __imp__sub_88688CD0,
                 State<burnout_selftest::xs::ViewportFloats, burnout_selftest::cs::Viewports<1>>);
 ANY360_D3D_CASE(apply_scissor, "D3D_ApplyScissor", __imp__sub_88688670,
                 State<burnout_selftest::xs::ApplyScissor, burnout_selftest::cs::Viewports<0>>);
+ANY360_D3D_CASE(depth_bias, "D3DDevice_SetRenderState_DepthBias", __imp__sub_88686F28,
+                State<burnout_selftest::xs::DepthBias, burnout_selftest::cs::DepthBias>);
+ANY360_D3D_CASE(texture_level_bytes, "D3D_TextureLevelBytes", __imp__sub_88689EF0,
+                State<burnout_selftest::xs::TextureLevelBytes, burnout_selftest::cs::TextureLevelInputs>);
 ANY360_D3D_CASE(primitive_reset_index, "D3DDevice_SetRenderState_PrimitiveResetIndex", __imp__sub_886879C0,
                 State<burnout_selftest::xs::Field<burnout_selftest::xf::kPrimitiveResetIndex>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kPrimitiveResetIndex>>);
 ANY360_D3D_CASE(hiz_control_byte1, "D3DDevice_SetRenderState_HiZControlByte1", __imp__sub_88687C30,
@@ -119,8 +126,6 @@ ANY360_D3D_CASE(crt_sptype, "CRT _sptype", __imp__sub_88867A08, CrtDoubleToR3<&:
     (::any360::host::rexglue::d3d_draw::g_runtime.device_slot = 0x88000804u,
      ::any360::host::rexglue::d3d_draw::g_runtime.block_on_fence = &sub_8868F568, true);
 ANY360_XDK_BIND(886893E8, KIND(SetDepthStencilSurface))
-ANY360_XDK_BIND(88686F28, KIND(DepthBias))
-ANY360_XDK_BIND(88689EF0, KIND(TextureLevelBytes))
 ANY360_D3D_BIND(8868E030, ResourceLockOrOriginal)
 ANY360_D3D_BIND(8868E538, VertexBufferLockOrOriginal)
 ANY360_D3D_BIND(88698488, ConstantListOrOriginal)
