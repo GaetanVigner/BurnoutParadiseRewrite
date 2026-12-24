@@ -14,7 +14,6 @@
 #define FIELD(name) D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::name>>
 #define GUEST(address) extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base);
 GUEST(8868FBC8) GUEST(8868DE48) GUEST(88690360) GUEST(88690510) GUEST(88690390) GUEST(88688FE8) GUEST(88686058)
-GUEST(888679D0) GUEST(88867A08)
 
 [[maybe_unused]] static const bool kModuleD3d = [] {
   namespace xdk = ::any360::host::rexglue::xdk;
@@ -29,13 +28,20 @@ GUEST(888679D0) GUEST(88867A08)
   return true;
 }();
 
-
+// _add_exp, _sptype, mbtowc, strrchr, wcslen and the XMA submit got 0 calls in the verify (Any360 0.1.1224): bound, with
+// their proof on the title's own code still open (the first two have self-test cases below).
+ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(886B0530, kNone)
+ANY360_XDK_BIND(888679D0, CrtAddExp)
 ANY360_XDK_BIND(888679B8, CrtGetExp)
 ANY360_XDK_BIND(88867990, CrtSetExp)
+ANY360_XDK_BIND(88867A08, CrtSptype)
 ANY360_XDK_BIND(8885D380, CrtCeilNative)
 ANY360_XDK_BIND(8885DA40, CrtFloorNative)
+ANY360_XDK_BIND(88870BC0, CrtMbtowc)
 ANY360_XDK_BIND(8885DA80, CrtStrncat)
 ANY360_XDK_BIND(8885CF38, CrtStrncpy)
+ANY360_XDK_BIND(88864CB0, CrtStrrchr)
+ANY360_XDK_BIND(88861208, CrtWcslen)
 ANY360_XDK_BIND(8885F988, CrtToupper)
 ANY360_XDK_BIND(8867B3B0, XapiGetLastError)
 ANY360_XDK_BIND(8867B360, XapiSetLastError)
@@ -99,14 +105,10 @@ ANY360_D3D_CASE(primitive_reset_index, "D3DDevice_SetRenderState_PrimitiveResetI
                 State<burnout_selftest::xs::Field<burnout_selftest::xf::kPrimitiveResetIndex>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kPrimitiveResetIndex>>);
 ANY360_D3D_CASE(hiz_control_byte1, "D3DDevice_SetRenderState_HiZControlByte1", __imp__sub_88687C30,
                 State<burnout_selftest::xs::Field<burnout_selftest::xf::kHiZControlByte1>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kHiZControlByte1>>);
-// The CRT functions left unbound, on their own code (sub_), so they can come back once proven.
-ANY360_D3D_CASE(crt_add_exp, "CRT _add_exp", sub_888679D0, xdk_case::CrtAddExpCase);
-ANY360_D3D_CASE(crt_sptype, "CRT _sptype", sub_88867A08, xdk_case::CrtDoubleToR3<&::any360::xdk::CrtSptype>);
+// CRT functions the verify never sees called.
+ANY360_D3D_CASE(crt_add_exp, "CRT _add_exp", __imp__sub_888679D0, xdk_case::CrtAddExpCase);
+ANY360_D3D_CASE(crt_sptype, "CRT _sptype", __imp__sub_88867A08, xdk_case::CrtDoubleToR3<&::any360::xdk::CrtSptype>);
 // Not bound:
-// - CRT _add_exp 888679D0, _sptype 88867A08, mbtowc 88870BC0, strrchr 88864CB0, wcslen 88861208: 0 calls in the
-//   verify on Any360 0.1.1224 (log 049), unproven. _add_exp and _sptype have self-test cases above, on the module's
-//   own code; strrchr, wcslen and mbtowc get theirs from a later Any360.
-// - XAudio XMA submit 886B0530: its callers have no references but .pdata (dead code), so 0 calls (unproven).
 // - D3D_LinkShaders 886981D8: this build takes r4-r7, Any360's native reads r3-r6.
 // - D3D_WindowScissorPackets 88686058: this build tests bit 0x20 of the tiling options byte, the native 0x40.
 // - D3D_BlockOnFence 8868F568: it declines every call (its fields are not in this title's layout).
