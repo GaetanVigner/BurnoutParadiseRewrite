@@ -106,8 +106,8 @@ ANY360_D3D_CASE(primitive_reset_index, "D3DDevice_SetRenderState_PrimitiveResetI
 ANY360_D3D_CASE(hiz_control_byte1, "D3DDevice_SetRenderState_HiZControlByte1", __imp__sub_88687C30,
                 State<burnout_selftest::xs::Field<burnout_selftest::xf::kHiZControlByte1>, burnout_selftest::cs::FieldInputs<burnout_selftest::xf::kHiZControlByte1>>);
 // CRT functions the verify never sees called.
-ANY360_D3D_CASE(crt_add_exp, "CRT _add_exp", __imp__sub_888679D0, xdk_case::CrtAddExpCase);
-ANY360_D3D_CASE(crt_sptype, "CRT _sptype", __imp__sub_88867A08, xdk_case::CrtDoubleToR3<&::any360::xdk::CrtSptype>);
+ANY360_D3D_CASE(crt_add_exp, "CRT _add_exp", __imp__sub_888679D0, CrtAddExpCase);
+ANY360_D3D_CASE(crt_sptype, "CRT _sptype", __imp__sub_88867A08, CrtDoubleToR3<&::any360::xdk::CrtSptype>);
 // Not bound:
 // - D3D_LinkShaders 886981D8: this build takes r4-r7, Any360's native reads r3-r6.
 // - D3D_WindowScissorPackets 88686058: this build tests bit 0x20 of the tiling options byte, the native 0x40.
