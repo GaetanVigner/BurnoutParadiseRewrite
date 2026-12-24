@@ -71,7 +71,9 @@ target_link_libraries(burnoutparadise PRIVATE any360_host_rexglue)
 any360_bind_module_targets(burnoutparadise)
 # The C runtime functions Any360 has natives for, bound at build time. Neither module has fibers (tools/xapi_fibers.py
 # finds none), so no any360_bind_xapi_fibers.
-any360_bind_xdk_crt(burnoutparadise "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# Left out until proven on this title's code (Any360 docs/NATIVES_TRACKING.md): memmove, strstr and strncmp, which no
+# run reaches in the launcher.
+any360_bind_xdk_crt(burnoutparadise "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 8278EDE0 8278EC08 8278ED90)
 # The update module's D3D GPU wait step, bound to Any360's native.
 any360_bind_d3d_gpu_wait(burnoutparadise_BURNOUTUPDATE "${CMAKE_CURRENT_SOURCE_DIR}/generated/burnoutupdate" MODULE)
 # The update module's C runtime functions and D3D textures on Any360's natives (natives in guest DLL modules).
