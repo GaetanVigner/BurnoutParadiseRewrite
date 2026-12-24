@@ -3,7 +3,9 @@
 // CMake helpers find on their own (CMakeLists.txt). Each binding keeps the module's own code as its fallback. Each
 // address is one Any360's db/xdk.json lists for this title. BURNOUT_UNPROVEN stays undefined: it guards functions whose
 // code differs in this build (SetDepthStencilSurface among them, pending Any360's D1).
+#include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
+#include "any360/host/d3d_selftest.h"
 #include "any360/host/module_imports.h"
 #include "d3d_layout.h"
 
@@ -62,6 +64,10 @@ ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
 // AddRef and Release: compared with this title's code by Any360's own test (--any360_xdk_verify does not cover D3D_BIND).
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
+
+// The D3D self-test's cases (--any360_d3d_selftest): AddRef and Release against the module's own code on generated inputs.
+ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_8868E378, state::ResourceRefCountCase<false>);
+ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_8868E3F0, state::ResourceRefCountCase<true>);
 // Not bound:
 // - D3D_LinkShaders 886981D8: this build takes r4-r7, Any360's native reads r3-r6.
 // - D3D_WindowScissorPackets 88686058: this build tests bit 0x20 of the tiling options byte, the native 0x40.
