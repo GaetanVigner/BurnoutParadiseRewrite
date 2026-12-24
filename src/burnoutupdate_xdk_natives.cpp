@@ -69,7 +69,7 @@ ANY360_XDK_BIND(88689DD0, KIND(FormatBlock))
 ANY360_XDK_BIND(8868FDE0, KIND(Reserve))
 ANY360_XDK_BIND(88687C30, FIELD(kHiZControlByte1))
 ANY360_XDK_BIND(88689D20, KIND(TextureDimensions))
-// AddRef and Release: compared with this title's code by Any360's own test (--any360_xdk_verify does not cover D3D_BIND).
+// AddRef and Release: unproven until their self-test cases below pass (--any360_xdk_verify does not cover D3D_BIND).
 ANY360_D3D_BIND(8868E378, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(8868E3F0, ResourceReleaseOrOriginal)
 
