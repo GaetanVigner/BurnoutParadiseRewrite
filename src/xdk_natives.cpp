@@ -4,7 +4,6 @@
 // is one Any360's db/xdk.json lists for this title.
 #include "any360/host/xdk_natives.h"
 
-// strchr, which tools/xdk_crt.py does not find by its instructions here.
-ANY360_XDK_BIND(8278F150, CrtStrchr)
-// XAudio's submit of its XMA contexts (xdk::XAudioXmaSubmit), no stack slots.
-ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(825E2290, kNone)
+// Not bound: strchr 8278F150 and XAudio's XMA submit 825E2290 are matched, but the launcher's code does not run
+// once BURNOUTUPDATE.XEX is loaded, so the verify counts 0 calls for them (unproven). They come back with a test
+// against this title's own copy or a route that reaches them.
