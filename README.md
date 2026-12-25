@@ -41,15 +41,15 @@ Not measured yet.
 
 | | Where it stands |
 |---|---|
-| **System calls** | 292 of 294 on `any360::sys` |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features |
+| **System calls** | 280 of 294 on `any360::sys`, 11 more in Any360 but not bound yet (ReXGlue answers them), 3 stubs |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 46,070 functions rewritten in C++ (0%) |
+| **Game code** | 0 of 39,187 functions rewritten in C++ (0%) |
 
-Updated 2026-12-18, built and tested with Any360 0.1.926 (d9d3eb90). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-25, built and tested with Any360 0.1.1391 (20f18942). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-<!-- title_readme:stages begin c0f67a1c -->
+<!-- title_readme:stages begin 8070270e -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
@@ -57,7 +57,7 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | `DEFAULT.XEX` (the launcher) and `BURNOUTUPDATE.XEX` (the game, a title DLL) fully translated (the branch targets the analyzer misses are declared in [config/](config/)) |
 | System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU) |
-| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | bound in both modules at build time: the C runtime, D3D runtime functions, D3D textures and GetLastError/SetLastError in the game module, compared with the game's own code in game (151 million calls, 0 different) and, for 13 D3D and 2 C runtime functions, by a self-test of 3,000 calls each (0 different). The in-game comparison counts by function name, so it does not prove each address on its own, and some bound functions are never called in it; the ones still to prove are listed in Any360's `docs/NATIVES_TRACKING.md` |
+| Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | bound in both modules at build time: the C runtime and, in the game module, D3D runtime functions, D3D textures and GetLastError/SetLastError. Compared with the game's own code in game on Any360 0.1.1391 (134 million calls, 0 different) and, for 21 of them, by a self-test (20 at 0 different; DepthBias differs on some NaN inputs there, never in game). What is still to prove is listed in Any360's `docs/NATIVES_TRACKING.md` |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
