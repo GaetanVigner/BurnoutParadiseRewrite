@@ -90,6 +90,14 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
 <!-- title_readme:built-on end -->
+
+## What still runs on ReXGlue
+
+- **11 video calls**, in both modules. Any360 has them, but its binding does not route them to it yet: `VdEnableDisableClockGating`, `VdGetCurrentDisplayGamma`, `VdGetCurrentDisplayInformation`, `VdIsHSIOTrainingSucceeded`, `VdPersistDisplay`, `VdQueryVideoFlags`, `VdQueryVideoMode`, `VdRetrainEDRAM`, `VdRetrainEDRAMWorker`, `VdSetDisplayMode`, `XGetVideoMode`.
+- **The recompiled code's base**: its processor context and memory, startup, window, logging and settings.
+
+Every other system call the game imports is bound to Any360. The on-screen button prompts are still the game's own Xbox 360 ones.
+
 <!-- title_readme:running begin f558362a -->
 ## Running it
 
