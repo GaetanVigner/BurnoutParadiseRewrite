@@ -1,7 +1,3 @@
-<!-- title_readme:icon begin 3ed79d31 -->
-<img src="docs/icon.png" alt="Burnout Paradise icon" width="128" height="128" align="right"/>
-
-<!-- title_readme:icon end -->
 <!-- title_readme:header begin 00622594 -->
 # Burnout Paradise (Xbox 360) — native PC recompilation (static recomp) on Any360
 
